@@ -9,9 +9,14 @@ class PokemonController extends Controller
 {
     public function project(Request $request)
     {
-        $name = strtolower($request->input('name', 'pikachu'));
+        $validated = $request->validate([
+            'name' => 'nullable|string|max:50',
+        ]);
 
-        $response = Http::get("https://pokeapi.co/api/v2/pokemon/{$name}");
+        $name = strtolower(trim((string) ($validated['name'] ?? 'pikachu')));
+        $name = $name !== '' ? $name : 'pikachu';
+
+        $response = Http::get('https://pokeapi.co/api/v2/pokemon/' . rawurlencode($name));
 
         $pokemon = $response->successful() ? $response->json() : null;
 

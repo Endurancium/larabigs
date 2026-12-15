@@ -4,8 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Homep;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
-
+use Illuminate\Validation\Rule;
 
 
 class HomepController extends Controller
@@ -27,15 +26,6 @@ class HomepController extends Controller
               'Items'=> $n]);
     }
 
-
-    //For Team
-    public function Team(){
-
-        return view('main.team'
-              );
-    }
-     
-
     //Show create form
     public function create(){
         return view('main.create');
@@ -46,17 +36,17 @@ class HomepController extends Controller
         
         $formfields = $request->validate(
             [
-                'User_id'=>'required',
-                'Name'=>'required|string|unique:lars,Name',
+                'Name'=>'required|string',
                 'Gmail'=>'required|email|unique:lars,Gmail',
-                'Country'=>'required|string|unique:lars,Country',
-                'Phone'=>'required|integer|unique:lars,Phone',
-                'Comment'=>'required|string|unique:lars,Comment',
+                'Country'=>'required|string',
+                'Phone'=>'required|string',
+                'Comment'=>'required|string',
                 'profile' =>'nullable|image|mimes:jpg,jpeg,png',
             ]
             );
               
-            $formfields= $request->only(['Name','Gmail','Country','Phone','Comment','User_id']);
+            $formfields = $request->only(['Name','Gmail','Country','Phone','Comment']);
+            $formfields['User_id'] = $request->user()->id;
             
             if($request->hasFile('profile')) {
              $formfields['profile'] = $request->file('profile')->store('profiles','public');  
@@ -78,15 +68,15 @@ class HomepController extends Controller
        } 
 
     public function update(Homep $sn, Request $request) {
+        $this->authorizeOwnership($sn);
     
         $formfields = $request->validate(
             [
-                
-                'Name'=>'sometimes|string|unique:lars,Name',
-                'Gmail'=>'nullable|email|unique:lars,Gmail' ,
-                'Country'=>'nullable|string|unique:lars,Country' ,
-                'Phone'=>'nullable|integer|unique:lars,Phone' ,
-                'Comment'=>'nullable|string|unique:lars,Comment' ,
+                'Name'=>'sometimes|string',
+                'Gmail'=>['nullable', 'email', Rule::unique('lars', 'Gmail')->ignore($sn->id)],
+                'Country'=>'nullable|string',
+                'Phone'=>'nullable|string',
+                'Comment'=>'nullable|string',
                 'profile' =>'nullable|image|mimes:jpg,jpeg,png',
             ]
             );
@@ -105,8 +95,13 @@ class HomepController extends Controller
     
     public function destroy(Homep $sn){
         // dd($sn);
+        $this->authorizeOwnership($sn);
         $sn->delete();
         return redirect(route('main.homepage'))->with('status','Booking order deleted');
     }
        
+    private function authorizeOwnership(Homep $item): void
+    {
+        abort_unless((string) $item->User_id === (string) auth()->id(), 403);
+    }
 }

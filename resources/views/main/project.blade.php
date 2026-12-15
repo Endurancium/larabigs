@@ -13,12 +13,12 @@
 
         @if($pokemon)
            <div class="flex items-center ">
-        <div><h2 class="text-xl font-bold capitalize pb-2">{{ $pokemon['name'] }}</h2>
-            <img src="{{$pokemon['sprites']['other']['official-artwork']['front_default'] }}" alt="{{ $pokemon['name'] }}" class="mx-auto w-64 h-64">
+        <div><h2 class="text-xl font-bold capitalize pb-2">{{ $pokemon['name'] ?? '' }}</h2>
+            <img src="{{ $pokemon['sprites']['other']['official-artwork']['front_default'] ?? $pokemon['sprites']['other']['dream_world']['front_default'] ?? asset('images/logo.jpeg') }}" alt="{{ $pokemon['name'] ?? '' }}" class="mx-auto w-64 h-64">
         </div >
         <div class='font-bold text-xl'>
-            <p>Height: {{ $pokemon['height'] }}</p>
-            <p>Weight: {{ $pokemon['weight'] }}</p>
+            <p>Height: {{ $pokemon['height'] ?? '' }}</p>
+            <p>Weight: {{ $pokemon['weight'] ?? '' }}</p>
         </div>
         </div>
         @else

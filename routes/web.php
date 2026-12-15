@@ -65,9 +65,6 @@ Route::get('/main/create', [HomepController::class,'create']);
 // To  show edit page
 Route::get('/main/{Items_array}/edit', [HomepController::class,'edit'])->name('editing');
 
-//To show Team page
-Route::get('/main/team',[HomepController::class, 'Team'])->name('team');
-
 //To show project page
 Route::get('/main/project',[PokemonController::class, 'project'])->name('pokemon');
 
@@ -81,7 +78,7 @@ Route::get('/main/project',[PokemonController::class, 'project'])->name('pokemon
 });
 
 // To show  User Registration Form
-Route::get('/main/user',[UserController::class, 'register'])->name('user.form');
+Route::get('/main/user',[UserController::class, 'register'])->name('user.form')->middleware('guest');
 
 
 
@@ -89,19 +86,19 @@ Route::get('/main/user',[UserController::class, 'register'])->name('user.form');
              //CRUD
 
 //To save created
-Route::post('/main/homepage', [HomepController::class,'store']); 
+Route::post('/main/homepage', [HomepController::class,'store'])->middleware('auth');
 
 //To update edit page
-Route::put('/main/{sn}/update',[HomepController::class, 'update'])->name('update');
+Route::put('/main/{sn}/update',[HomepController::class, 'update'])->name('update')->middleware('auth');
 
 //  To Delete
-Route::delete('/main/{sn}/destroy',[HomepController::class, 'destroy'])->name('delete');
+Route::delete('/main/{sn}/destroy',[HomepController::class, 'destroy'])->name('delete')->middleware('auth');
 
 // Store User Registration
 Route::post('/main/register',[UserController::class,'store'])->name('register');
 
 // To show Login Form
-Route::get('main/login',[UserController::class, 'loginform'])->name('login')->middleware('guest');
+Route::get('/main/login',[UserController::class, 'loginform'])->name('login')->middleware('guest');
 
 //Login
 Route::post('/login',[UserController::class,'login'])->name('logging');
@@ -116,7 +113,7 @@ Route::post('/logout',[UserController::class,'logout'])->name('logout');
 
 //Error message for invalid routes
 Route::fallback(function(){
-    return "<h1>Route Invalid. Check again</h1>"; 
+    return response('<h1>Route Invalid. Check again</h1>', 404);
 }); 
 
 

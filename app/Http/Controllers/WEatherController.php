@@ -7,11 +7,9 @@ use Illuminate\Support\Facades\Http;
 
 class WEatherController extends Controller
 {
-   
     public function sky(Request $request)
-    {     
-        // dd(env('APP_NAME'));
-        $city = $request->input('city', 'London');
+    {
+        $city = trim((string) $request->input('city', 'London')) ?: 'London';
         $apiKey = config('services.openweather.key');
 
         $response = Http::get('https://api.openweathermap.org/data/2.5/weather', [
@@ -20,16 +18,15 @@ class WEatherController extends Controller
             'units' => 'metric',
         ]);
 
-        $georesponse = Http::get('http://api.openweathermap.org/geo/1.0/direct', [
+        $georesponse = Http::get('https://api.openweathermap.org/geo/1.0/direct', [
             'q' => $city,
             'limit' => 4,
             'appid' => $apiKey,
         ]);
 
-        // dd($response->json());
+        $weather = $response->successful() ? ($response->json() ?? []) : [];
+        $positions = $georesponse->successful() ? ($georesponse->json() ?? []) : [];
 
-        $weather = $response->json();
-         $positions= $georesponse->json();
-        return view('main.team', compact('weather','positions' , 'city'));
+        return view('main.team', compact('weather','positions', 'city'));
     }
-};
+}
