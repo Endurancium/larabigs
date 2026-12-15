@@ -49,7 +49,7 @@
       <label for="">Phone Number</label>
       <input type="number" name="Phone" placeholder="Phone"  class="border rounded-lg p-1" value="{{$Items->Phone}}">
 
-      @error('Number')
+      @error('Phone')
           <p class="text-yellow-500 text-bold text-md my-1"> {{$message}}</p>
       @enderror
 
@@ -61,12 +61,15 @@
 
       <label style="display:inline">Passport Id:</label>
       <input type="file" name="profile" style="border:none;">
+      @error('profile')
+          <p class="text-yellow-500 text-bold text-md my-1">{{$message}}</p>
+      @enderror
       @error('passport')
           <p class="text-yellow-500 text-bold text-md my-1">{{$message}}</p>
       @enderror
 
       <label for="">Comment</label>
-      <input type="text-area" name="Comment" placeholder="Occupation" class="border rounded-lg p-1" value="{{$Items->Comment}}">
+      <textarea name="Comment" placeholder="Occupation" class="border rounded-lg p-1">{{ $Items->Comment }}</textarea>
       @error('Comment')
           <p class="text-yellow-500 text-bold text-md my-1">{{$message}}</p>
       @enderror

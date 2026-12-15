@@ -6,8 +6,6 @@
  <x-cardcom >
            
         
-    <form action="" method="post" class="col-md-4 col-lg-3">
-
  <div class="border-white flex flex-row justify-around items-center p-2 my-1 bg-gray-100 border-radius-lg">
 
 
@@ -21,14 +19,12 @@
      <li class="mb-2 text-s">Home Address: {{$Item["Country"]}}</li>
      <li class="mb-2 text-s">Email Address: {{$Item["Gmail"]}}</li>
      <li class="mb-2 text-s">Phone Number: {{$Item["Phone"]}}</li>
-     <input type="hidden" name="r" value="<?php echo $Item["User_id"]?>">
 
    </ul>
      
    </div>
     
  </div>
-   </form>
  <aside>
  <a href="{{ route('link',['n'=>$Item['id']]) }}">
    <input type="button" class="px-4 py-2 rounded bg-green-600 text-white 

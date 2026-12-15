@@ -29,7 +29,7 @@
       
       <div class="flex flex-col items-center w-full">
         <label for="">User_id</label>
-        <input type="text" name="User_id" placeholder=" id" class="border rounded-lg p-1" class="w-full border rounded-lg p-1" value="{{old('User_id')}}" >
+        <input type="text" name="User_id" placeholder=" id" class="w-full border rounded-lg p-1" value="{{old('User_id')}}" >
 
         @error('User_id')
             <p class="text-yellow-500 text-bold text-md my-1">{{$message}}</p>
@@ -51,7 +51,7 @@
         <label for="">Phone Number</label>
         <input type="number" name="Phone" placeholder="Phone"  class="border rounded-lg p-1" value="{{old('Phone')}}">
 
-        @error('Number')
+        @error('Phone')
             <p class="text-yellow-500 text-bold text-md my-1"> {{$message}}</p>
         @enderror
 
@@ -63,6 +63,9 @@
 
         <label style="display:inline">Passport Id:</label>
         <input type="file" name="profile" style="border:none;">
+        @error('profile')
+            <p class="text-yellow-500 text-bold text-md my-1">{{$message}}</p>
+        @enderror
         @error('passport')
             <p class="text-yellow-500 text-bold text-md my-1">{{$message}}</p>
         @enderror
@@ -112,8 +115,8 @@
             <!-- <label >Marital Status:</label>-->
            
   
-        <input type="Password" name="FirstPassword" required placeholder="Pasword" required class="border rounded-lg p-1">
-        <input type="Password" name="SecondPassword" placeholder="Confirm Password" required class="border rounded-lg p-1"> --}}
+        <input type="password" name="FirstPassword" required placeholder="Password" required class="border rounded-lg p-1">
+        <input type="password" name="SecondPassword" placeholder="Confirm Password" required class="border rounded-lg p-1"> --}}
        <button type="submit" style="padding:5px;margin-bottom:5px;background-color:red;color:white;font-weight:bolder; width:50%"> 
         Proceed</button>
       </div>

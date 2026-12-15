@@ -26,8 +26,7 @@
   <script src="https://cdn.tailwindcss.com"></script>  
 
   {{-- Vite directive --}}
-  @vite(['']) 
-  {{-- ['resources/css/app.css', 'resources/js/app.js'] --}}
+  @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <!-- Sidenav start -->
 <body class="g-sidenav-show bg-gray-100">

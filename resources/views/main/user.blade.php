@@ -41,9 +41,9 @@
   
           
           <label for="">Password</label>
-          <input type="Password" name="password" required placeholder="Pasword" required class="border rounded-lg p-1">
+          <input type="password" name="password" required placeholder="Password" class="border rounded-lg p-1">
           <label for="">Repeat Password</label>
-          <input type="Password" name="password_confirmation" placeholder="Confirm Password" required class="border rounded-lg p-1"> 
+          <input type="password" name="password_confirmation" placeholder="Confirm Password" required class="border rounded-lg p-1">
 
          <button type="submit" style="padding:5px;margin-bottom:5px;background-color:red;color:white;font-weight:bolder; width:50%"> 
           Proceed</button>
