@@ -26,6 +26,7 @@ class UserController extends Controller
         $user = User::create($formfields);
 
         Auth::login($user);
+        $request->session()->regenerate();
 
         return redirect()->route('main.homepage')->with('status', 'Registration successful');
     }

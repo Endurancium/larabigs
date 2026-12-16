@@ -14,12 +14,13 @@ class HomepController extends Controller
         // dd();
         return view('main.homepage', [
             'header'=>"Listed headers",
-            'Items'=> Homep::latest()->filter(request(['search']))->paginate(6)
+            'Items'=> Homep::latest()->scopeFilter(request(['search']))->paginate(6)
         ]);
 
     }
     //For single Item
     public function show(Homep $n){
+        $this->authorizeOwnership($n);
 
         return view('main.single',[
             'header'=>" A Listed header",
@@ -49,7 +50,7 @@ class HomepController extends Controller
             $formfields['User_id'] = $request->user()->id;
             
             if($request->hasFile('profile')) {
-             $formfields['profile'] = $request->file('profile')->store('profiles','public');  
+             $formfields['Profile'] = $request->file('profile')->store('profiles','public');
             }
             //  dd($formfields);
            Homep::create($formfields);
@@ -63,6 +64,7 @@ class HomepController extends Controller
         }
 
        public function edit(Homep $Items_array) {
+        $this->authorizeOwnership($Items_array);
         
         return view('main.edit',['Items'=> $Items_array]);
        } 
@@ -83,7 +85,7 @@ class HomepController extends Controller
             //  $formfields= $request->only(['Name','Gmail','Country','Phone','Comment','User_id']);
             
             if($request->hasFile('profile')) {
-             $formfields['profile'] = $request->file('profile')->store('profiles','public');  
+             $formfields['Profile'] = $request->file('profile')->store('profiles','public');
             }
            
            $sn->update($formfields);

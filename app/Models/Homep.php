@@ -11,14 +11,15 @@ class Homep extends Model
     use HasFactory;
  protected $table ='lars';
 
-  protected $fillable=['User_id','Name', 'Gmail', 'Country','Phone','Comment','profile'];
+  protected $fillable=['User_id','Name', 'Gmail', 'Country','Phone','Comment','Profile'];
 
   public function scopeFilter($query, array $filter){
 
-    if($filter['search'] ?? false){
-        $query->where('Country', 'like','%'. request('search').'%')
-        ->orwhere('Gmail', 'like','%'. request('search').'%')
-        ->orwhere('Comment', 'like','%'. request('search').'%');
+    $term = (string) ($filter['search'] ?? '');
+    if($term !== ''){
+        $query->where('Country', 'like','%'.$term.'%')
+        ->orwhere('Gmail', 'like','%'.$term.'%')
+        ->orwhere('Comment', 'like','%'.$term.'%');
     }
   }
 }

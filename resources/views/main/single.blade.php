@@ -49,7 +49,7 @@
   
 
   <div class="flex justify-center" >
-    <img src="{{$Items->profile ? asset('storage/' .$Items->profile) : asset('images/logo.jpeg')}}" alt="Profile" class="border rounded-lg m-2 item-center" srcset="">
+    <img src="{{$Items->Profile ? asset('storage/' .$Items->Profile) : asset('images/logo.jpeg')}}" alt="Profile" class="border rounded-lg m-2 item-center" srcset="">
     </div>
 
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
