@@ -25,6 +25,13 @@
    <!-- Online Tailwind Link and Offline Files -->
   <script src="https://cdn.tailwindcss.com"></script>  
 
+  <style>
+    .desktop-nav { display: none; }
+    @media (min-width: 40rem) {
+      .desktop-nav { display: flex; align-items: center; margin-left: 2.5rem; }
+    }
+  </style>
+
   {{-- Vite directive --}}
   @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -47,7 +54,7 @@
     <a href="/"><div class="flex shrink-0 items-center">
           <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" alt="Your Company" class="h-8 w-auto" />
         </div></a> 
-        <div class="hidden sm:ml-6 sm:block">
+        <div class="desktop-nav">
           <div class="flex space-x-4">
             @auth
                 
