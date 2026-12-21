@@ -10,7 +10,7 @@
 
 
    <div >
-    <img src="{{$Item->profile ? asset('storage/' .$Item->profile) : asset('images/logo.jpeg')}}" alt="Profile" class="border rounded-lg" srcset="">
+    <img src="{{$Item->Profile ? asset('storage/' .$Item->Profile) : asset('images/logo.jpeg')}}" alt="Profile" class="border rounded-lg" srcset="">
     </div>
 
    <div class="">

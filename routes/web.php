@@ -95,13 +95,13 @@ Route::put('/main/{sn}/update',[HomepController::class, 'update'])->name('update
 Route::delete('/main/{sn}/destroy',[HomepController::class, 'destroy'])->name('delete')->middleware('auth');
 
 // Store User Registration
-Route::post('/main/register',[UserController::class,'store'])->name('register');
+Route::post('/main/register',[UserController::class,'store'])->name('register')->middleware('throttle:10,1');
 
 // To show Login Form
 Route::get('/main/login',[UserController::class, 'loginform'])->name('login')->middleware('guest');
 
 //Login
-Route::post('/login',[UserController::class,'login'])->name('logging');
+Route::post('/login',[UserController::class,'login'])->name('logging')->middleware('throttle:5,1');
 
 // Logout
 Route::post('/logout',[UserController::class,'logout'])->name('logout');

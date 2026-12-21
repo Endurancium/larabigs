@@ -28,13 +28,6 @@
       <hr>
       
       <div class="flex flex-col items-center w-full">
-        <label for="">User_id</label>
-        <input type="text" name="User_id" placeholder=" id" class="w-full border rounded-lg p-1" value="{{old('User_id')}}" >
-
-        @error('User_id')
-            <p class="text-yellow-500 text-bold text-md my-1">{{$message}}</p>
-        @enderror
-
         <label for="">Name</label>
         <input type="text" name="Name" placeholder="Name" class="border rounded-lg p-1" value="{{old('Name')}}">
 
